@@ -1,0 +1,15 @@
+[options]
+mode bmc
+depth 6
+
+[engines]
+smtbmc bitwuzla
+
+[script]
+read -formal mkXbarFormalTop.v
+read -formal -sv xbar_props.sv
+prep -top xbar_props
+
+[files]
+build/mkXbarFormalTop.v
+xbar_props.sv

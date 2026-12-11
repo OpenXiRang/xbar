@@ -1,6 +1,6 @@
 package FabTb;
 
-import HwcoreCfg::*;
+import XbarCfg::*;
 
 import Vector::*;
 import RegIf::*;
