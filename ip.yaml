@@ -2,6 +2,7 @@ name: xbar
 version: 0.1.0
 spec: '2.0'
 kind: library
+layer: L3b
 lang:
 - bsv
 identity:
@@ -11,9 +12,6 @@ identity:
     mkRegMux arbitration, and mkChanCut timing cuts.
   category: infrastructure
   maturity: formal
-deps:
-  xrabi: ^0.1
-  xrchan: ^0.1
 params:
   aw:
     type: choice
@@ -32,3 +30,6 @@ test:
   noarea:
   - aw
   - dw
+deps:
+  xrabi: ^0.1
+  xrchan: ^0.1
