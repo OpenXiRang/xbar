@@ -1,0 +1,34 @@
+package QosArb(
+  QosGrant(..),
+  qosPick
+) where
+
+import List
+import Vector
+
+struct QosGrant n =
+    valid :: Bool
+    idx   :: Bit (TLog n)
+    mask  :: Bit n
+  deriving (Bits, Eq, FShow)
+
+bitSet :: Bit n -> Bit (TLog n) -> Bool
+bitSet v idx = ((v >> idx) & 1) == 1
+
+-- Starvation-free QoS arbitration: highest QoS wins unless ageForce breaks starvation.
+qosPick :: (Add 1 k n) => Bit n -> Vector n (Bit 4) -> Bit n -> Bit (TLog n) -> QosGrant n
+qosPick reqs qos ageForce rrPtr =
+  let effReqs :: Bit n = if (reqs & ageForce) /= 0 then (reqs & ageForce) else reqs
+      step :: Bit (TLog n) -> Integer -> Bit (TLog n)
+      step acc i =
+        let idxI :: Bit (TLog n) = fromInteger i
+            iV = bitSet effReqs idxI
+            accV = bitSet effReqs acc
+            qI = select qos idxI
+            qAcc = select qos acc
+            beat = (not accV) || (qI > qAcc) || (qI == qAcc && idxI >= rrPtr && acc < rrPtr)
+        in if iV && beat then idxI else acc
+      bestIdx :: Bit (TLog n) = foldl step rrPtr ((genWith id) :: Vector n Integer)
+      anyReq :: Bool = reqs /= 0
+      gMask :: Bit n = if anyReq then (1 << bestIdx) else 0
+  in QosGrant { valid = anyReq; idx = bestIdx; mask = gMask }
