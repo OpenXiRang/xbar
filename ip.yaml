@@ -5,6 +5,7 @@ kind: library
 layer: L3b
 lang:
 - bsv
+- bh
 identity:
   slug: xbar-openxirang-bsv
   display_name: OpenXiRang L3b Parameterized Address Crossbar
